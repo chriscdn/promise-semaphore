@@ -1,4 +1,3 @@
-//#region src/semaphore.d.ts
 type KeyPrimitive = string | number;
 type Key = KeyPrimitive | {
   key?: KeyPrimitive;
@@ -42,6 +41,13 @@ declare class Semaphore {
    */
   count(key?: Key): number;
   /**
+   * The number of requests waiting in the queue.
+   *
+   * @param {string | number} [key] Optional, the semaphore key.
+   * @returns {number} The number of queued requests.
+   */
+  queueSize(key?: Key): number;
+  /**
    * @param {string | number} [key]- Optional, the semaphore key.
    * @returns {boolean} True if the semaphore and key has locks, false otherwise.
    */
@@ -62,8 +68,6 @@ declare class Semaphore {
    */
   requestIfAvailable<T>(fn: Function, key?: KeyOptions): Promise<T | null>;
 }
-//#endregion
-//#region src/group-semaphore.d.ts
 /**
  * GroupSemaphore manages a shared semaphore for different groups of tasks. Each
  * group is identified by a unique key, and the semaphore ensures only one group
@@ -88,6 +92,4 @@ declare class GroupSemaphore {
   acquire(key: string): Promise<void>;
   release(key: string): void;
 }
-//#endregion
 export { GroupSemaphore, Semaphore };
-//# sourceMappingURL=index.d.ts.map

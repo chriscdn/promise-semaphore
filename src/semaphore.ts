@@ -44,6 +44,10 @@ class SemaphoreItem {
     this.count--;
   }
 
+  get queueSize(): number {
+    return this.queue.length;
+  }
+
   acquire(priority: number): Promise<void> {
     if (this.canAcquire) {
       this.incrementCount();
@@ -154,6 +158,20 @@ class Semaphore {
 
     return this.hasSemaphoreInstance(_key)
       ? this.getSemaphoreInstance(_key).count
+      : 0;
+  }
+
+  /**
+   * The number of requests waiting in the queue.
+   *
+   * @param {string | number} [key] Optional, the semaphore key.
+   * @returns {number} The number of queued requests.
+   */
+  queueSize(key: Key = defaultKey): number {
+    const _key = resolveKey(key);
+
+    return this.hasSemaphoreInstance(_key)
+      ? this.getSemaphoreInstance(_key).queueSize
       : 0;
   }
 
